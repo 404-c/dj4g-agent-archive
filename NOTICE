@@ -1,0 +1,22 @@
+DJ-4G Agent
+Copyright 2026 DJ-4G Agent contributors.
+
+本仓库是 AirSIM 的衍生集成，遵循上游许可（PolyForm Noncommercial License 1.0.0）。
+Required Notice: Copyright 2026 AirSIM contributors. AirSIM is licensed under the
+PolyForm Noncommercial License 1.0.0. Commercial use requires separate written
+permission from the copyright holder.
+
+Required Notice: Copyright 2026 DJ-4G Agent contributors. Original integration code
+is licensed under the PolyForm Noncommercial License 1.0.0.
+
+AirSIM 名称、Logo、发布签名密钥与官方分发渠道不随本许可授权；不得以任何方式暗示
+非官方构建或服务获得 AirSIM 项目的背书。
+
+MU300 Linux 与 MU300 Audio 是 dikeckaan 及贡献者的上游项目。本仓库只声明来源，
+不表示上游对本集成的背书；音频源码镜像保留原作者与原始许可。
+
+DSP 固件来自公开上游 `dikeckaan/mu300-audio-firmware`，上游未提供许可声明，
+本项目的 PolyForm/GPL/MIT 授权不覆盖该二进制，相关权利仍归原作者。
+
+第三方组件清单与许可见 THIRD_PARTY.md；发布物必须同时保留这些声明与各依赖的
+LICENSE/NOTICE 文本。

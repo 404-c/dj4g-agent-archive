@@ -1,0 +1,19 @@
+# 构建产物
+/DJ4G-Agent
+/airsimd
+/dist/
+/out/
+*.apk
+*.ipk
+*.tar.gz
+
+# 本机/设备状态
+/data/
+/recordings/
+*.log
+*.bak
+
+# 编辑器
+.DS_Store
+.idea/
+.vscode/
