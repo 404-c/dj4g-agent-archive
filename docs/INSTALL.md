@@ -8,7 +8,7 @@
 ## 0. 前置条件
 
 - OpenWrt 24.10+（`opkg` 或 `apk` 均可），root SSH；
-- 大疆 4G 模块已 USB 枚举：出现 AT 串口（如 `/dev/ttyUSB3`）与 USB 音频声卡（通常是 card 0 `Baiwang`；Agent 内部的音频设备名是 `qdc507-usb-pcm`，不是声卡名）；
+- **大疆 4G 模块**（DJI Cellular）已 USB 枚举：出现 AT 串口（如 `/dev/ttyUSB3`）与 USB 音频声卡（通常是 card 0 `Baiwang`；Agent 内部的音频设备名是 `qdc507-usb-pcm`，不是声卡名）；
 - 模块所在卡已开通 VoLTE，且路由器上能通过 QMI/AT 发起呼叫；
 - iPhone 安装 **AirSIM 0.9.8 build 200**（本次验证的版本；其他版本未验证）；
 - 可选：域名 + 证书（公网 TLS）、自建 Relay（无公网 IP 时）。

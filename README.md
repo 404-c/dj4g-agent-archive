@@ -1,7 +1,8 @@
 # DJ-4G Agent
 
-把插在 OpenWrt 路由器上的**大疆 4G 模块**接成一台电话网关（仓库按 **MU300** 模块 / **QDC507** 平台适配，模组 USB product 为 `Baiwang`）。
-本次验证设备：**Xiaomi BE10000（Wi-Fi 7，ipq95xx，iStoreOS/QWRT 25.12.2，内核 5.4.213，aarch64）**——注意 **MU300 是模块/上游项目名，不是路由器型号**。
+把插在 OpenWrt 路由器上的**大疆 4G 模块**（DJI Cellular）接成一台电话网关（上游仓库按 MU300/QDC507 平台适配，模组 USB product 为 `Baiwang`）。
+本次验证设备：**Xiaomi BE10000（Wi-Fi 7，ipq95xx，iStoreOS/QWRT 25.12.2，内核 5.4.213，aarch64）**。
+模块是**大疆 4G 模块**（DJI Cellular）；**MU300 是上游项目名**，不是路由器型号。
 iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay 接打电话、收发短信，设备端由本仓库的 Agent 负责 AT/QMI、语音 PCM、推送与身份校验。
 
 > **个人自用分支声明**：本项目是作者个人自用的分支自用版，设备端源码基于
@@ -41,7 +42,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 | 项 | 说明 |
 | --- | --- |
 | 路由器 | 参考设备 **Xiaomi BE10000**（Wi-Fi 7，ipq95xx，iStoreOS/QWRT，内核 5.4.213，aarch64）；同为 arm64 + OpenWrt 的路由器理论上可用（QDC507 助手是 arm64/armv7，x86 需重编）；U30 Air 是上游支持的另一种机型，其专用音频扩展不适用于本设备 |
-| 4G 模块 | 大疆 4G 模块（MU300 模块 / QDC507 平台，USB product `Baiwang`），USB 接入，VoLTE 可用；AT 口 + QMI + USB 音频 |
+| 4G 模块 | **大疆 4G 模块**（DJI Cellular；USB product `Baiwang`，上游按 MU300/QDC507 平台适配），USB 接入，VoLTE 可用；AT 口 + QMI + USB 音频 |
 | 客户端 | iPhone 上的 **AirSIM 0.9.8 build 200**（本次验证的版本；更新/更旧版本未验证），用于 CallKit 来电与 VoWLAN 协议 |
 | 可选 | 公网域名 + 证书（TLS 直连）、自建 Relay、Tailscale（配对/远程） |
 
