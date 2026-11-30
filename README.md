@@ -1,6 +1,6 @@
 # DJ-4G Agent
 
-把插在 OpenWrt 路由器上的**大疆 4G 模块**（DJI Cellular / MU300 / QDC507 平台）接成一台电话网关：
+把插在 OpenWrt 路由器上的**大疆 4G 模块**接成一台电话网关（仓库按 **MU300** 模块 / **QDC507** 平台适配，模组 USB product 为 `Baiwang`）：
 iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay 接打电话、收发短信，设备端由本仓库的 Agent 负责 AT/QMI、语音 PCM、推送与身份校验。
 
 > **个人自用分支声明**：本项目是作者个人自用的分支自用版，设备端源码基于
@@ -10,6 +10,8 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 > [FORK-NOTICE.md](FORK-NOTICE.md) 与 [THIRD_PARTY.md](THIRD_PARTY.md)。
 
 **设备端源码：[404-c/airsim-mu300-dj4g](https://github.com/404-c/airsim-mu300-dj4g)**（基于 AirSIM for MU300，安装/构建见下方文档）。
+
+> 命名：项目名 **DJ-4G Agent**；设备上的二进制/服务名 **`DJ4G-Agent`**；仓库名 **`dj4g-agent`**。三者指同一个东西。
 
 > **许可说明（请先读）**
 > 本项目是 AirSIM 的衍生集成，遵循上游 **PolyForm Noncommercial License 1.0.0**：
@@ -23,11 +25,11 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 
 - **来电 / 去电 / 挂断 / DTMF**：iPhone 侧走系统 CallKit（锁屏、灵动岛、Apple Watch 由 iOS 管理），设备端执行 AT/QMI。
 - **短信**：收件箱、会话、发送、确认去重；兼容模块文本模式与既有 PDU 收件库。
-- **三种控制链路**，可同时开启、按网络自动切换：
+- **三种控制链路**（设备端三个入口同时可用，客户端按网络自动切换）：
   1. **局域网 VoWLAN**：手机和路由器同一网段，低延迟；
   2. **公网 TLS 直连**：路由器用自签/ACME 证书开 9543/9544/9545，手机在蜂窝数据下直连；
   3. **云端 Relay**：设备主动连 Relay，手机通过 Relay 下命令/取事件，适合没有公网 IP 的部署。
-- **接通前语音（早期媒体）**：空号、忙、无人接听的运营商提示音也能听到，带预热与噪声门控。
+- **接通前语音（早期媒体）**：空号、忙、无人接听的运营商提示音也能听到，带预热与噪声门控。**仅默认厂商路由支持**；实验性纯 UAC 模式听不到提示音（见排障第 12 节）。
 - **音频**：8 kHz PCM，USB UAC 采集/播放；上下行独立 0～12 dB 增益（带峰值限制）。
 - **录音**：混音 / 对方 / 自己 三段，按天归档，LuCI 内试听/下载。
 - **LuCI 面板**：状态看板、配对管理、通话记录、短信、音量、内核/音频匹配、更新与恢复。
@@ -37,9 +39,9 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 
 | 项 | 说明 |
 | --- | --- |
-| 路由器 | 能跑 OpenWrt 24.10+ 的 arm64 设备；参考平台 **U30 Air**（内核 5.4.x，已验证音频 ABI） |
-| 4G 模块 | 大疆 4G 模块（MU300 / QDC507 平台），USB 接入，VoLTE 可用；AT 口 + QMI + USB 音频 |
-| 客户端 | iPhone 上的 **AirSIM**（0.9.8 / build 200 及以上），用于 CallKit 来电与 VoWLAN 协议 |
+| 路由器 | 能跑 OpenWrt 24.10+ 的 **arm64** 设备（QDC507 助手是 arm64/armv7；x86 需自行重编助手）；参考平台 **U30 Air**（内核 5.4.x，已验证音频 ABI） |
+| 4G 模块 | 大疆 4G 模块（MU300 模块 / QDC507 平台，USB product `Baiwang`），USB 接入，VoLTE 可用；AT 口 + QMI + USB 音频 |
+| 客户端 | iPhone 上的 **AirSIM 0.9.8 build 200**（本次验证的版本；更新/更旧版本未验证），用于 CallKit 来电与 VoWLAN 协议 |
 | 可选 | 公网域名 + 证书（TLS 直连）、自建 Relay、Tailscale（配对/远程） |
 
 > 换硬件前先读 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与上游仓库的 `HARDWARE_ADAPTATION.md`：
@@ -69,7 +71,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 
 ## 快速开始（3 步）
 
-1. **装到路由器**：按 [docs/INSTALL.md](docs/INSTALL.md) 安装 APK（或手动部署 Agent），确认 LuCI 出现 **服务 → AirSIM**。
+1. **装到路由器**：按 [docs/INSTALL.md](docs/INSTALL.md) 安装（有现成发布包就用 APK，没有就手动部署 Agent），确认 LuCI 出现 **服务 → AirSIM**。
 2. **配置**：LuCI 里设置模块 AT 口、音频设备、PCM 增益；需要公网直连就配好证书与端口；需要云端就填 Relay。
 3. **配对手机**：在 LuCI 生成配对码，AirSIM 里填写路由器地址/端口/配对码；然后用另一部手机拨模块号码，验证来电、接听、双向声音。
 
@@ -92,7 +94,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 - [docs/BUILD.md](docs/BUILD.md) — 交叉编译 Agent、构建独立组件、打包与部署
 - [docs/WORKLOG.md](docs/WORKLOG.md) — 2026-11-28 ~ 11-30 这轮开发的改动总结（按主题）
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — 现场排障与已知边界
-- [THIRD_PARTY.md](THIRD_PARTY.md) — 用到的所有开源项目与许可证
+- [THIRD_PARTY.md](THIRD_PARTY.md) — 用到的所有上游项目/依赖与许可证
 - [NOTICE](NOTICE) — 上游归属与商标声明
 
 ## 已知边界
@@ -101,6 +103,8 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 - **锁屏接听**：同一类 App 侧 CallKit 事务问题，见 issue #57 的两条补充评论。
 - **音频 ABI**：只对已验证的内核/配置提供音频扩展；换内核不等于兼容，需重新验证。
 - **DSP 固件**：上游未声明许可证，仓库只提供固定哈希的离线回退，不主张授权。
+- **纯 UAC 模式（实验）**：已接通通话双向有声，但空号/忙音/被挂断等**接通前提示音听不到**（模组固件只把早期媒体放在厂商路由里）。
+- **Docker/NAS**：容器入口与助手打包已完成，但**未在容器内实测通话**（镜像未实际构建）；面向 arm64 + 助手齐备的主机，x86 需重编 host 侧助手，容器不提供内核驱动。
 
 ## 上游与致谢
 
@@ -117,4 +121,4 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 
 ## 许可
 
-PolyForm Noncommercial License 1.0.0。商业使用、二次分发或基于本项目的服务，需先取得版权方书面许可；不得使用 AirSIM 名称、Logo 或官方渠道暗示背书。详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+PolyForm Noncommercial License 1.0.0。**商业使用**（含以此提供服务）需先取得版权方书面许可；非商业分发可以，但必须保留 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[FORK-NOTICE.md](FORK-NOTICE.md) 与第三方许可文本。不得使用 AirSIM 名称、Logo 或官方渠道暗示背书。

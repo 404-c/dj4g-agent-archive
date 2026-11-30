@@ -1,6 +1,6 @@
 # 第三方组件与许可证
 
-本项目是 AirSIM 的衍生集成，自身以 **PolyForm Noncommercial License 1.0.0** 发布。
+本项目是 AirSIM 的衍生集成，自身以 **PolyForm Noncommercial License 1.0.0** 发布（源可用，**不是 OSI 开源**）。
 下面列出运行、构建或参考时用到的项目。各项目的权利归原作者；许可证以其仓库为准，
 发布包内保留原始 LICENSE/NOTICE 文本与依赖许可证（`/usr/share/doc/airsim/dependency-licenses/`）。
 

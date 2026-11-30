@@ -116,7 +116,10 @@ cp /root/DJ4G-Agent /root/DJ4G-Agent.bak
 
 ## 12. 纯 UAC 模式（实验）
 
-`AIRSIM_AUDIO_BACKEND=uac` 时：
+**结论**：已接通通话双向有声；但**接通前提示音（空号/忙音/被挂断）听不到**——QDC507 这版固件只把早期媒体放在厂商内部路由里。
+日常使用请保持默认厂商路由；纯 UAC 只适合“能接通、不需要提示音”的场景（例如没有 adb 的主机）。
+
+`AIRSIM_AUDIO_BACKEND=uac` 的行为：
 
 - 音频只走 `/dev/snd` 的标准 USB 音频（`hw:CARD=Baiwang`，宿主内核需 `snd-usb-audio`）；
 - **不再** adb 进模组、不推 `qdc507_*.ko`/`mavo-pcm-bridge`、不跑 `module-route.sh`，也不检查 qdc507 助手；
@@ -125,30 +128,31 @@ cp /root/DJ4G-Agent /root/DJ4G-Agent.bak
 开启方式（设备上）：
 
 ```sh
-# 编辑 /etc/init.d/DJ4G-Agent 的 procd_set_param env，追加一行：
-#   AIRSIM_AUDIO_BACKEND=uac \
+# 编辑 /etc/init.d/DJ4G-Agent 的 procd_set_param env，追加一项：
+#   AIRSIM_AUDIO_BACKEND=uac
 /etc/init.d/DJ4G-Agent restart
 logread | grep "audio backend=uac"
 ```
 
-验证要点（缺一不可）：
+实测结果（2026-11-30）：
 
-1. 来电接听，双向都有声音；
-2. 未接听之前的运营商提示音（早期媒体）能听到；
-3. 挂断后音频释放，下一通正常；
-4. `MEDIA_STATISTICS` 里 `downlink_bytes`/`uplink_bytes` 都在增长。
+| 场景 | 结果 |
+| --- | --- |
+| 拨 10086，接通后 | ✅ 双向有声（对方能听到本机，本机也能听到对方） |
+| 拨本机号码 / 空号 | ❌ 没有提示音 |
+| 对方挂断 | ❌ 没有忙音/提示 |
 
-如果出现“有提示音、通话没声/单向”，说明模组固件没有把通话 PCM 暴露在 UAC 上——这是硬件/固件边界，
-改回默认（删掉 `AIRSIM_AUDIO_BACKEND`）即可，不影响已验证路径。
+设备日志显示早期媒体会话确实建立了（`[early] reuse prewarmed capture`），但 App 侧同一时间 `downlink_peak=0`——采到的是静音。
 
-### 实测结果（2026-11-30）
+为什么不能靠 UAC 解决：模块 `f_audio` 打开后 adbd 会被隐藏，主机侧无法用 adb 把厂商路由停掉；设备上还有每 2 分钟一次的
+`airsim-ensure-voice-route.sh` 会在 adb 可见时重建路由。也就是说这台设备上“纯 UAC”并不能真正脱离厂商路由，
+测试时路由一直在，早期媒体仍然只走厂商路径。
 
-- **已接通通话：双向有声**（拨 10086，对方能听到本机、本机也能听到对方）——UAC 节点本身是通的；
-- **接通前没有提示音**：拨本机号码、空号、对方挂断这三种场景，运营商提示音/忙音都听不到；
-  设备日志里早期媒体会话正常建立（`[early] reuse prewarmed capture`），但 App 侧 `downlink_peak=0`，即采到的是静音；
-- **厂商路由实际上是粘着的**：模块 `f_audio` 打开后 adbd 会被隐藏，主机侧无法用 adb 把路由停掉；
-  设备上还有每 2 分钟一次的 `airsim-ensure-voice-route.sh` 会在 adb 可见时把路由重建。
-  所以这台设备上"纯 UAC"并不能真正脱离厂商路由，测试时路由一直在。
+如果你仍要验证自己的硬件：
 
-结论：QDC507 这版固件的**通话前音频（早期媒体）只走厂商内部路由**，标准 UAC 节点不承载它。
-纯 UAC 模式目前只适合"能接通、不需要运营商提示音"的场景；日常使用（需要空号/忙音/被挂断提示）请保持默认厂商路由。
+1. 先确认 `arecord -D hw:CARD=Baiwang,DEV=0` 能录到声音；
+2. 拨 10086 接听，确认双向有声、`MEDIA_STATISTICS` 的 `downlink_bytes`/`uplink_bytes` 都在增长；
+3. 早期媒体在当前固件下**预期仍为空**；若你的固件能在 UAC 上承载接通前音频，这一项才算通过。
+
+出现“有提示音、通话没声/单向”说明 UAC 节点只承载了早期媒体、没承载通话音频，同样属于固件边界，改回默认即可
+（删掉 `AIRSIM_AUDIO_BACKEND`，不影响已验证路径）。

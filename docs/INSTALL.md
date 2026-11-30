@@ -8,9 +8,9 @@
 ## 0. 前置条件
 
 - OpenWrt 24.10+（`opkg` 或 `apk` 均可），root SSH；
-- 大疆 4G 模块已 USB 枚举：出现 AT 串口（如 `/dev/ttyUSB3`）与 USB 音频（如 `qdc507-usb-pcm`）；
+- 大疆 4G 模块已 USB 枚举：出现 AT 串口（如 `/dev/ttyUSB3`）与 USB 音频声卡（通常是 card 0 `Baiwang`；Agent 内部的音频设备名是 `qdc507-usb-pcm`，不是声卡名）；
 - 模块所在卡已开通 VoLTE，且路由器上能通过 QMI/AT 发起呼叫；
-- iPhone 安装 AirSIM（0.9.8/build 200 及以上）；
+- iPhone 安装 **AirSIM 0.9.8 build 200**（本次验证的版本；其他版本未验证）；
 - 可选：域名 + 证书（公网 TLS）、自建 Relay（无公网 IP 时）。
 
 先在 SSH 里确认三件事：
@@ -26,11 +26,14 @@ which atcmd qmicli sms 2>/dev/null
 
 ## 1. 安装 Agent
 
-### 方式 A：软件包（推荐，若有对应 Release）
+### 方式 A：软件包（需要现成的发布包）
 
-1. 从发布页下载 `luci-app-airsim-*.apk`（或 `.ipk`）与校验清单，核对公钥与哈希；
+本仓库是个人自用分支，**不发布 APK**；如果你有上游 [AirSIM for MU300](https://github.com/kai-wu-cortex/airsim-mu300) 的发布包，
+可以按下面的步骤安装，否则用方式 B 自己构建。
+
+1. 从对应发布页下载 `luci-app-airsim-*.apk`（或 `.ipk`）与校验清单，核对公钥与哈希；
 2. LuCI → 系统 → 软件包 → 上传安装，或 SSH `apk add --allow-untrusted ./xxx.apk`；
-3. 安装钩子会检查音频扩展/内核匹配；不匹配会停止准备，**不要忽略提示**；
+3. 发布包的安装钩子会检查音频扩展/内核匹配；不匹配会停止准备，**不要忽略提示**（自己构建的二进制没有这一步）；
 4. 完成后 LuCI 出现 **服务 → AirSIM**。
 
 ### 方式 B：手动部署二进制
@@ -49,6 +52,21 @@ scp /tmp/DJ4G-Agent root@<router>:/tmp/DJ4G-Agent
 cp /tmp/DJ4G-Agent /root/DJ4G-Agent && chmod 755 /root/DJ4G-Agent
 /etc/init.d/DJ4G-Agent restart   # 需先放好下面的 init 脚本
 ```
+
+
+公网直连 / Relay 需要时，在同一个 `procd_set_param env` 里再加（按实际域名替换）：
+
+```
+AIRSIM_TLS_CERT=/etc/ssl/acme/<域名>.fullchain.crt
+AIRSIM_TLS_KEY=/etc/ssl/acme/<域名>.key
+AIRSIM_RELAY_TLS_CERT=/etc/acme/<域名>_ecc/fullchain.cer
+AIRSIM_RELAY_TLS_KEY=/etc/acme/<域名>_ecc/<域名>.key
+AIRSIM_RELAY_PUBLIC_URL=https://<域名>:19446
+AIRSIM_RELAY_OUR_HOSTS=<域名>
+```
+
+不配这几项时，TLS 前端会使用代码里的示例域名证书路径并启动失败（日志 `certificate: stat ...`），
+所以公网直连部署必须显式指定。
 
 `/etc/init.d/DJ4G-Agent` 示例（按实际串口/端口/音频地址修改；最后两行 `AIRSIM_RUNTIME_PROFILE` / `AIRSIM_SAMSUNG_PCM_ADDRESS` 只在平台需要云端 agent 或 Android 侧语音后端时保留，纯本机模块部署可去掉）：
 
