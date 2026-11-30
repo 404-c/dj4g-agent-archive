@@ -50,7 +50,7 @@ cp /tmp/DJ4G-Agent /root/DJ4G-Agent && chmod 755 /root/DJ4G-Agent
 /etc/init.d/DJ4G-Agent restart   # 需先放好下面的 init 脚本
 ```
 
-`/etc/init.d/DJ4G-Agent` 示例（按实际串口/端口/音频地址修改）：
+`/etc/init.d/DJ4G-Agent` 示例（按实际串口/端口/音频地址修改；最后两行 `AIRSIM_RUNTIME_PROFILE` / `AIRSIM_SAMSUNG_PCM_ADDRESS` 只在平台需要云端 agent 或 Android 侧语音后端时保留，纯本机模块部署可去掉）：
 
 ```sh
 #!/bin/sh /etc/rc.common
@@ -69,7 +69,9 @@ start_service() {
     AIRSIM_BIND_PORTS=8580,8681,8682 \
     AIRSIM_DATA_DIR=/opt/airsim/data \
     AIRSIM_AGENT_SERIAL=/dev/ttyUSB3 \
-    AIRSIM_AT_PORT=/dev/null
+    AIRSIM_AT_PORT=/dev/null \
+    AIRSIM_RUNTIME_PROFILE=android-avf \
+    AIRSIM_SAMSUNG_PCM_ADDRESS=192.168.31.1:8582
   procd_set_param respawn 3600 5 5
   procd_set_param stdout 1
   procd_set_param stderr 1
