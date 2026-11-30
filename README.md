@@ -68,7 +68,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
  └────────────────────────────────────────────────────────────────┘
    │ USB
    ▼
- 大疆 4G 模块（MU300/QDC507）：AT/URC、QMI VoLTE、USB 音频
+ 大疆 4G 模块（DJI Cellular，USB product Baiwang）：AT/URC、QMI VoLTE、USB 音频
 ```
 
 ## 快速开始（3 步）
