@@ -3,6 +3,8 @@
 把插在 OpenWrt 路由器上的**大疆 4G 模块**（DJI Cellular / MU300 / QDC507 平台）接成一台电话网关：
 iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay 接打电话、收发短信，设备端由本仓库的 Agent 负责 AT/QMI、语音 PCM、推送与身份校验。
 
+**设备端源码：[404-c/airsim-mu300-dj4g](https://github.com/404-c/airsim-mu300-dj4g)**（基于 AirSIM for MU300，安装/构建见下方文档）。
+
 > **许可说明（请先读）**
 > 本项目是 AirSIM 的衍生集成，遵循上游 **PolyForm Noncommercial License 1.0.0**：
 > 源码公开、可自行部署和非商业使用；**商业用途需要上游版权方的书面许可**。
