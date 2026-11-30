@@ -1,6 +1,7 @@
 # DJ-4G Agent
 
-把插在 OpenWrt 路由器上的**大疆 4G 模块**接成一台电话网关（仓库按 **MU300** 模块 / **QDC507** 平台适配，模组 USB product 为 `Baiwang`）：
+把插在 OpenWrt 路由器上的**大疆 4G 模块**接成一台电话网关（仓库按 **MU300** 模块 / **QDC507** 平台适配，模组 USB product 为 `Baiwang`）。
+本次验证设备：**Xiaomi BE10000（Wi-Fi 7，ipq95xx，iStoreOS/QWRT 25.12.2，内核 5.4.213，aarch64）**——注意 **MU300 是模块/上游项目名，不是路由器型号**。
 iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay 接打电话、收发短信，设备端由本仓库的 Agent 负责 AT/QMI、语音 PCM、推送与身份校验。
 
 > **个人自用分支声明**：本项目是作者个人自用的分支自用版，设备端源码基于
@@ -39,7 +40,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 
 | 项 | 说明 |
 | --- | --- |
-| 路由器 | 能跑 OpenWrt 24.10+ 的 **arm64** 设备（QDC507 助手是 arm64/armv7；x86 需自行重编助手）；参考平台 **U30 Air**（内核 5.4.x，已验证音频 ABI） |
+| 路由器 | 参考设备 **Xiaomi BE10000**（Wi-Fi 7，ipq95xx，iStoreOS/QWRT，内核 5.4.213，aarch64）；同为 arm64 + OpenWrt 的路由器理论上可用（QDC507 助手是 arm64/armv7，x86 需重编）；U30 Air 是上游支持的另一种机型，其专用音频扩展不适用于本设备 |
 | 4G 模块 | 大疆 4G 模块（MU300 模块 / QDC507 平台，USB product `Baiwang`），USB 接入，VoLTE 可用；AT 口 + QMI + USB 音频 |
 | 客户端 | iPhone 上的 **AirSIM 0.9.8 build 200**（本次验证的版本；更新/更旧版本未验证），用于 CallKit 来电与 VoWLAN 协议 |
 | 可选 | 公网域名 + 证书（TLS 直连）、自建 Relay、Tailscale（配对/远程） |
@@ -101,7 +102,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 
 - **锁屏/蜂窝下拒接**：iPhone 在 CallKit 动作后会被系统挂起，App 的 reject 请求可能发不出去；设备端收不到就无从执行。已在 AirSIM 上游提 issue：<https://github.com/kai-wu-cortex/AirSIM/issues/57>。
 - **锁屏接听**：同一类 App 侧 CallKit 事务问题，见 issue #57 的两条补充评论。
-- **音频 ABI**：只对已验证的内核/配置提供音频扩展；换内核不等于兼容，需重新验证。
+- **音频**：本设备用 USB UAC + QDC507 助手，不依赖上游 U30 Air 的专用音频扩展；换内核/换设备仍需重新验证 USB 声卡与串口枚举、以及通话。
 - **DSP 固件**：上游未声明许可证，仓库只提供固定哈希的离线回退，不主张授权。
 - **纯 UAC 模式（实验）**：已接通通话双向有声，但空号/忙音/被挂断等**接通前提示音听不到**（模组固件只把早期媒体放在厂商路由里）。
 - **Docker/NAS**：容器入口与助手打包已完成，但**未在容器内实测通话**（镜像未实际构建）；面向 arm64 + 助手齐备的主机，x86 需重编 host 侧助手，容器不提供内核驱动。

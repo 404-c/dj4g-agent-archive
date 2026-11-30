@@ -15,7 +15,7 @@
 | AirSIM（iOS/Android 客户端 + Agent） | <https://github.com/kai-wu-cortex/AirSIM> | PolyForm Noncommercial 1.0.0 | 客户端、CallKit/VoWLAN 协议、上游 Agent 基线（固定 commit，见 `SOURCES.md`） |
 | AirSIM for MU300（本集成上游） | <https://github.com/kai-wu-cortex/airsim-mu300> | PolyForm Noncommercial 1.0.0 | OpenWrt 集成、LuCI 插件、音频与恢复流程 |
 | mu300-linux | <https://github.com/dikeckaan/mu300-linux> | 以上游仓库声明为准 | 模块的 Linux/OpenWrt 平台、AT、短信服务；只依赖已安装服务，不分发完整系统镜像 |
-| mu300-audio | <https://github.com/dikeckaan/mu300-audio> | 内核模块 GPL-2.0；脚本/工具 MIT | 音频内核模块与工具；源码镜像保留原始归属 |
+| mu300-audio | <https://github.com/dikeckaan/mu300-audio> | 内核模块 GPL-2.0；脚本/工具 MIT | U30 Air 的音频内核模块与工具（上游组件；本设备 BE10000 不使用）；源码镜像保留原始归属 |
 | mu300-audio-firmware（DSP 固件） | <https://github.com/dikeckaan/mu300-audio-firmware> | 上游未声明（保留所有权利） | 仅在缺失时按固定 SHA-256 离线回退，**不在本项目的 PolyForm/GPL/MIT 授权范围内** |
 | 随行号（Suixinghao）语音路由助手 | 上游项目 `deploy/unraid/`（MIT, Copyright 2026 Suixinghao contributors） | MIT | QDC507 路由脚本与 host 侧助手；设备端仓库 `third_party/qdc507-tools/` 原样保留并附哈希 |
 | 模组侧厂商二进制（qdc507_aprv3.ko / qdc507_voice.ko / mavo-pcm-bridge.armv7） | 随行号部署的模组 assets（模组内核 3.18.44） | 上游未提供源码/许可声明 | 仅由路由脚本按哈希推送到模组；不在本项目授权范围内 |

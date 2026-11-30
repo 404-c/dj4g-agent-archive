@@ -1,7 +1,7 @@
 # 安装与配置（OpenWrt + 大疆 4G 模块）
 
-本文以 **U30 Air（OpenWrt、aarch64、内核 5.4.x）** 为参考写，其他硬件请同时阅读上游仓库的
-`HARDWARE_ADAPTATION.md`：能上网、能识别 USB 声卡都不等于能通话，信令、音频、VoLTE 要分别验证。
+本文以本次验证设备 **Xiaomi BE10000（Wi-Fi 7，ipq95xx，iStoreOS/QWRT 25.12.2，内核 5.4.213，aarch64）** 为参考写；
+其他硬件请同时阅读上游仓库的 `HARDWARE_ADAPTATION.md`：能上网、能识别 USB 声卡都不等于能通话，信令、音频、VoLTE 要分别验证。
 
 > 操作前先结束通话与短信任务，备份现有配置和可回退的软件包。安装、拨号、短信、录音都需要设备所有者的授权。
 
@@ -28,8 +28,8 @@ which atcmd qmicli sms 2>/dev/null
 
 ### 方式 A：软件包（需要现成的发布包）
 
-本仓库是个人自用分支，**不发布 APK**；如果你有上游 [AirSIM for MU300](https://github.com/kai-wu-cortex/airsim-mu300) 的发布包，
-可以按下面的步骤安装，否则用方式 B 自己构建。
+本仓库是个人自用分支，**不发布 APK**。上游 [AirSIM for MU300](https://github.com/kai-wu-cortex/airsim-mu300) 的发布包是针对 **U30 Air** 的，
+**不要直接装到 Xiaomi BE10000 等其它机型**（音频扩展/内核钩子不匹配）；本设备请用方式 B 自己构建部署。
 
 1. 从对应发布页下载 `luci-app-airsim-*.apk`（或 `.ipk`）与校验清单，核对公钥与哈希；
 2. LuCI → 系统 → 软件包 → 上传安装，或 SSH `apk add --allow-untrusted ./xxx.apk`；
@@ -181,5 +181,5 @@ docker run -d --name dj4g-agent --network host --privileged \
 ## 8. 下一步
 
 - 装好但打不通：看 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)；
-- 想换硬件/换内核：先读上游 `HARDWARE_ADAPTATION.md`，音频扩展必须与内核 ABI 匹配；
+- 想换硬件/换内核：先读上游 `HARDWARE_ADAPTATION.md`；本设备不依赖 U30 Air 的音频扩展，但换内核仍需重新验证 USB 声卡/串口枚举与通话；
 - 想改协议/加能力：看 [ARCHITECTURE.md](ARCHITECTURE.md) 与 [BUILD.md](BUILD.md)。
