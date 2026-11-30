@@ -84,7 +84,20 @@ go vet ./...
 真机验证必须分开记：**信令**（来电/去电/挂断）与**音频**（双向声音、早期媒体）不能互相替代；
 锁屏、蜂窝、云端、局域网要分别验收。
 
-## 7. 部署检查清单
+## 7. 容器镜像
+
+```sh
+GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -mod=vendor -trimpath \
+  -ldflags "-s -w" -o deploy/docker/DJ4G-Agent ./cmd/airsim-integrated
+docker build -f deploy/docker/Dockerfile -t dj4g-agent:local .
+```
+
+镜像基于 `debian:bookworm-slim`，内置 alsa-utils、adb、bash，并把
+`third_party/qdc507-tools/` 装到 `/opt/qdc507-tools`，入口脚本会把它链接到
+Agent 预期的 `/opt/qdc507pcm` 与 `/root/suixinghao/native`。运行与限制见
+设备端仓库 `deploy/docker/README.md`。
+
+## 8. 部署检查清单
 
 - [ ] `curl 127.0.0.1:7581/status` 返回 200
 - [ ] `logread` 有 `voice server listening` 与 `airsim-tls: HTTPS :9544`

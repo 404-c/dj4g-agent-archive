@@ -20,3 +20,7 @@ DSP 固件来自公开上游 `dikeckaan/mu300-audio-firmware`，上游未提供�
 
 第三方组件清单与许可见 THIRD_PARTY.md；发布物必须同时保留这些声明与各依赖的
 LICENSE/NOTICE 文本。
+
+个人自用声明：本项目是作者个人自用的分支自用版，设备端源码基于 AirSIM 与
+AirSIM for MU300 的公开源码；不是上游官方发布，不提供商业支持或兼容承诺。
+来源与许可见 FORK-NOTICE.md 与 THIRD_PARTY.md。作者本人仅在自己的设备上非商业使用。

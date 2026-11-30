@@ -5,6 +5,8 @@
 发布包内保留原始 LICENSE/NOTICE 文本与依赖许可证（`/usr/share/doc/airsim/dependency-licenses/`）。
 
 > 说明：本表用于归属与合规，不构成对任何项目的官方背书，也不改变任何上游许可。
+> 本项目是**个人自用分支自用版**（见 [FORK-NOTICE.md](FORK-NOTICE.md)），设备端源码基于下列上游的公开源码；
+> 作者本人仅在自己的设备上非商业使用。
 
 ## 核心依赖
 
@@ -15,6 +17,8 @@
 | mu300-linux | <https://github.com/dikeckaan/mu300-linux> | 以上游仓库声明为准 | 模块的 Linux/OpenWrt 平台、AT、短信服务；只依赖已安装服务，不分发完整系统镜像 |
 | mu300-audio | <https://github.com/dikeckaan/mu300-audio> | 内核模块 GPL-2.0；脚本/工具 MIT | 音频内核模块与工具；源码镜像保留原始归属 |
 | mu300-audio-firmware（DSP 固件） | <https://github.com/dikeckaan/mu300-audio-firmware> | 上游未声明（保留所有权利） | 仅在缺失时按固定 SHA-256 离线回退，**不在本项目的 PolyForm/GPL/MIT 授权范围内** |
+| 随行号（Suixinghao）语音路由助手 | 上游项目 `deploy/unraid/`（MIT, Copyright 2026 Suixinghao contributors） | MIT | QDC507 路由脚本与 host 侧助手；设备端仓库 `third_party/qdc507-tools/` 原样保留并附哈希 |
+| 模组侧厂商二进制（qdc507_aprv3.ko / qdc507_voice.ko / mavo-pcm-bridge.armv7） | 随行号部署的模组 assets（模组内核 3.18.44） | 上游未提供源码/许可声明 | 仅由路由脚本按哈希推送到模组；不在本项目授权范围内 |
 | e5-linux（短信收件库兼容） | <https://github.com/sprd-linux-devs/e5-linux> | 以上游仓库声明为准 | 只做 JSON 收件库格式兼容读取，不重新分发 |
 | OpenWrt | <https://openwrt.org> / <https://github.com/openwrt/openwrt> | GPL-2.0 及混合许可 | 运行平台、procd、rpcd、uclient、防火墙等 |
 | LuCI | <https://github.com/openwrt/luci> | Apache-2.0 | Web 管理界面框架 |

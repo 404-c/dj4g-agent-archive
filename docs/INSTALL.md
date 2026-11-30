@@ -133,7 +133,33 @@ rm -f /root/DJ4G-Agent /etc/init.d/DJ4G-Agent
 # 按需删除 /opt/airsim 与 /etc/config/airsim（会清掉配对、录音与历史）
 ```
 
-## 7. 下一步
+
+## 7. Docker / NAS（可选）
+
+控制面（短信、推送、TLS、Relay、控制 API）可以跑在 arm64 Linux 容器里；通话音频仍依赖 QDC507 助手与模组 adb 通道。
+设备端仓库的 `deploy/docker/` 提供镜像、入口脚本与 compose 示例。
+
+```sh
+# 仓库根目录
+GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -mod=vendor -trimpath \
+  -ldflags "-s -w" -o deploy/docker/DJ4G-Agent ./cmd/airsim-integrated
+docker build -f deploy/docker/Dockerfile -t dj4g-agent:local .
+docker run -d --name dj4g-agent --network host --privileged \
+  -v /dev/bus/usb:/dev/bus/usb -v /dev/snd:/dev/snd \
+  --device /dev/ttyUSB3:/dev/ttyUSB3 \
+  -v "$PWD/data:/opt/airsim/data" -v "$PWD/recordings:/opt/airsim/recordings" \
+  -e AIRSIM_INTERFACE=eth0 -e AIRSIM_MODULE_USB=/sys/bus/usb/devices/1-1.2 \
+  dj4g-agent:local
+```
+
+限制（务必先看）：
+
+- 宿主必须是 arm64，且内核已加载 `usbserial`/`option` 与 `snd-usb-audio`；容器不能代替内核驱动；
+- QDC507 助手（`qdc507pcm`、`usb-audio/pcm`、模组 assets）目前只有 arm64/armv7 版本，x86 NAS 需重编 host 侧助手；
+- 容器里没有 LuCI，用 `/status`、`/api/*` 与日志；
+- 通话链路仍要在目标主机上按 [ARCHITECTURE.md](ARCHITECTURE.md) 逐项验收，未在容器内实测。
+
+## 8. 下一步
 
 - 装好但打不通：看 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)；
 - 想换硬件/换内核：先读上游 `HARDWARE_ADAPTATION.md`，音频扩展必须与内核 ABI 匹配；

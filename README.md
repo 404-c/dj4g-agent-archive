@@ -3,6 +3,12 @@
 把插在 OpenWrt 路由器上的**大疆 4G 模块**（DJI Cellular / MU300 / QDC507 平台）接成一台电话网关：
 iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay 接打电话、收发短信，设备端由本仓库的 Agent 负责 AT/QMI、语音 PCM、推送与身份校验。
 
+> **个人自用分支声明**：本项目是作者个人自用的分支自用版，设备端源码基于
+> [AirSIM](https://github.com/kai-wu-cortex/AirSIM) 与
+> [AirSIM for MU300](https://github.com/kai-wu-cortex/airsim-mu300) 的公开源码，
+> **不是上游官方发布**，不承诺通用兼容、不提供商业支持。来源、许可证与用途见
+> [FORK-NOTICE.md](FORK-NOTICE.md) 与 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
 **设备端源码：[404-c/airsim-mu300-dj4g](https://github.com/404-c/airsim-mu300-dj4g)**（基于 AirSIM for MU300，安装/构建见下方文档）。
 
 > **许可说明（请先读）**
@@ -105,6 +111,9 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 - [mu300-audio](https://github.com/dikeckaan/mu300-audio)（音频内核模块与工具）
 - [OpenWrt](https://openwrt.org) / [LuCI](https://github.com/openwrt/luci) / ALSA
 - 以及 [THIRD_PARTY.md](THIRD_PARTY.md) 中列出的 Go 库与其他组件
+
+本项目是这些上游公开源码的**个人自用分支自用版**，非官方发布；逐项来源、许可证与用途见
+[FORK-NOTICE.md](FORK-NOTICE.md)。
 
 ## 许可
 
