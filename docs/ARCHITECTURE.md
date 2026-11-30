@@ -1,6 +1,6 @@
 # 架构与数据流
 
-本文说明 DJ-4G Agent 在设备端的组成、端口、协议与关键状态机。实现以 `cmd/airsim-integrated`（集成版单进程）为准；
+本文说明 DJ4G-Agent 在设备端的组成、端口、协议与关键状态机。实现以 `cmd/airsim-integrated`（集成版单进程）为准；
 `components/` 下是同一套能力的独立组件版本，供拆分部署或对照排查。
 
 ## 1. 组件

@@ -1,4 +1,4 @@
-# DJ-4G Agent
+# DJ4G-Agent
 
 把插在 OpenWrt 路由器上的**大疆 4G 模块**（DJI Cellular）接成一台电话网关（上游仓库按 MU300/QDC507 平台适配，模组 USB product 为 `Baiwang`）。
 本次验证设备：**Xiaomi BE10000（Wi-Fi 7，ipq95xx，iStoreOS/QWRT 25.12.2，内核 5.4.213，aarch64）**。
@@ -13,7 +13,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
 
 **设备端源码：[404-c/airsim-mu300-dj4g](https://github.com/404-c/airsim-mu300-dj4g)**（基于 AirSIM for MU300，安装/构建见下方文档）。
 
-> 命名：项目名 **DJ-4G Agent**；设备上的二进制/服务名 **`DJ4G-Agent`**；仓库名 **`dj4g-agent`**。三者指同一个东西。
+> 命名：项目名和设备上的二进制/服务名统一为 **`DJ4G-Agent`**；GitHub 仓库名是 **`dj4g-agent`**（URL 只能小写）。
 
 > **许可说明（请先读）**
 > 本项目是 AirSIM 的衍生集成，遵循上游 **PolyForm Noncommercial License 1.0.0**：
@@ -58,7 +58,7 @@ iPhone 上的 **AirSIM** 客户端通过局域网、公网 TLS 或自建 Relay �
    │  ③ Relay 云端命令 + 媒体 WS
    ▼
  ┌──────────────────────── OpenWrt 路由器 ────────────────────────┐
- │  DJ-4G Agent (airsim-integrated)                               │
+ │  DJ4G-Agent (airsim-integrated)                               │
  │  ├─ 控制面 :8581  会话/配对/签名校验/通话与短信 API            │
  │  ├─ 语音面 :8575  AT 队列、CLCC、拨号/接听/挂断、早期媒体       │
  │  ├─ 媒体面 :8582  USB UAC PCM 桥（8 kHz，增益/录音）            │
