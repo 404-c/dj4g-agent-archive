@@ -100,6 +100,7 @@ LuCI → **服务 → AirSIM**：
 | 配对 | 生成六位配对码、查看已配对设备与指纹、移除设备 |
 | 公网直连 | 证书路径、9543/9544/9545 是否启用 |
 | 云端 | Relay 地址、设备 ID/密钥、媒体缓冲策略 |
+| 音频后端 | 默认（厂商 adb/DSP 路由）；实验性「纯 UAC」用 `AIRSIM_AUDIO_BACKEND=uac` |
 | 录音 | 开关、保留天数 |
 
 配置文件位置：`/etc/config/airsim`（UCI）与 `/etc/airsim/`（PCM 增益等）。

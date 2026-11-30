@@ -113,3 +113,30 @@ cp /root/DJ4G-Agent /root/DJ4G-Agent.bak
 - **锁屏拒接/接听**：受 iOS 挂起与 App CallKit 事务限制，设备端无法修复（issue #57）；
 - **多运营商/多硬件**：仅参考平台完成过真机验证，其他组合需按 `HARDWARE_ADAPTATION.md` 重新验收；
 - **隐私**：日志与发布物不得包含号码、短信正文、密钥；排障时注意脱敏。
+
+## 12. 纯 UAC 模式（实验）
+
+`AIRSIM_AUDIO_BACKEND=uac` 时：
+
+- 音频只走 `/dev/snd` 的标准 USB 音频（`hw:CARD=Baiwang`，宿主内核需 `snd-usb-audio`）；
+- **不再** adb 进模组、不推 `qdc507_*.ko`/`mavo-pcm-bridge`、不跑 `module-route.sh`，也不检查 qdc507 助手；
+- 默认**不开启**：只设 `AIRSIM_QDC507_UAC=1` 仍是原来的厂商路由路径（已验证）。
+
+开启方式（设备上）：
+
+```sh
+# 编辑 /etc/init.d/DJ4G-Agent 的 procd_set_param env，追加一行：
+#   AIRSIM_AUDIO_BACKEND=uac \
+/etc/init.d/DJ4G-Agent restart
+logread | grep "audio backend=uac"
+```
+
+验证要点（缺一不可）：
+
+1. 来电接听，双向都有声音；
+2. 未接听之前的运营商提示音（早期媒体）能听到；
+3. 挂断后音频释放，下一通正常；
+4. `MEDIA_STATISTICS` 里 `downlink_bytes`/`uplink_bytes` 都在增长。
+
+如果出现“有提示音、通话没声/单向”，说明模组固件没有把通话 PCM 暴露在 UAC 上——这是硬件/固件边界，
+改回默认（删掉 `AIRSIM_AUDIO_BACKEND`）即可，不影响已验证路径。
